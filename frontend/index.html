@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SONGI AI</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">🍄</div><div><b>SONGI AI</b><small>Study Assistant</small></div></div>
+    <button class="new-chat" id="newChat">＋ 새 채팅</button>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav-item active" data-page="chat">▤ <span>AI 채팅</span></button>
+    <button class="nav-item" data-page="assignments">✓ <span>과제 관리</span></button>
+    <button class="nav-item" data-page="memories">◈ <span>AI 기억</span></button>
+    <div class="sidebar-bottom">
+      <div class="connection"><span class="dot" id="statusDot"></span><span id="statusText">연결 확인 중...</span></div>
+      <div class="model-label">GEMINI API</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">YOUR STUDY PARTNER</div><h1 id="pageTitle">AI 채팅</h1></div>
+      <div class="top-actions"><span class="local-pill">● 로컬 웹앱</span><button class="icon-btn" id="refreshStatus" title="연결 상태 새로고침">↻</button></div>
+    </header>
+
+    <section class="page active" id="chatPage">
+      <div class="chat-layout">
+        <div class="chat-intro" id="welcome">
+          <div class="hero-orb">✦</div>
+          <h2>안녕! 오늘은 무엇을 공부할까?</h2>
+          <p>질문하고, 이해하고, 스스로 해결할 수 있도록 도와줄게.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="중학교 수학에서 일차함수를 쉽게 설명해 줘.">📐 수학 개념 설명</button>
+            <button class="suggestion" data-prompt="역사 과제 보고서의 개요를 만드는 방법을 알려줘.">📚 과제 개요 만들기</button>
+            <button class="suggestion" data-prompt="영어 현재완료와 과거시제의 차이를 예문과 함께 설명해 줘.">✏️ 영어 문법 공부</button>
+          </div>
+        </div>
+        <div class="messages" id="messages"></div>
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" placeholder="SONGI AI에게 질문해 봐..." required></textarea>
+          <div class="composer-footer"><span>Enter 전송 · Shift + Enter 줄바꿈</span><button class="send-btn" type="submit" id="sendBtn">↑</button></div>
+        </form>
+        <div class="disclaimer">AI 답변은 틀릴 수 있어. 중요한 과제 정보와 출처는 꼭 확인해 줘.</div>
+      </div>
+    </section>
+
+    <section class="page" id="assignmentsPage">
+      <div class="section-head"><div><h2>과제 목록</h2><p>과목별 과제와 마감일을 관리해 보자.</p></div></div>
+      <form id="assignmentForm" class="add-form">
+        <input id="subjectInput" placeholder="과목 (예: 수학)" required>
+        <input id="titleInput" placeholder="과제 이름" required>
+        <input id="dueInput" type="date">
+        <button class="primary-btn">과제 추가</button>
+      </form>
+      <div id="assignmentList" class="assignment-list"></div>
+    </section>
+
+    <section class="page" id="memoriesPage">
+      <div class="section-head"><div><h2>AI 기억</h2><p>SONGI AI가 답변할 때 참고할 정보를 직접 관리해.</p></div></div>
+      <form id="memoryForm" class="memory-form">
+        <textarea id="memoryInput" rows="3" placeholder="예: 수학은 풀이 과정을 자세히 설명해 줘." required></textarea>
+        <button class="primary-btn">기억 저장</button>
+      </form>
+      <div id="memoryList" class="memory-list"></div>
+      <div class="privacy-note">기억은 이 PC의 SQLite 데이터베이스에 저장돼. Gemini API로 질문을 보낼 때 관련 기억도 함께 전달돼.</div>
+    </section>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
